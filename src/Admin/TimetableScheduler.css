@@ -1,0 +1,338 @@
+/* src/Admin/TimetableScheduler.css */
+
+/* --- CSS Variables for Colors --- */
+:root {
+    --color-purple: #7b68ee;
+    --color-red: #ff6347;
+    --color-green: #3cb371;
+    --color-blue: #005eff;
+    --color-yellow: #ffc72a;
+    --color-orange: #ffa500;
+}
+
+/* --- General Layout --- */
+.scheduler-page-container {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #fff;
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    overflow: hidden; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+}
+
+.scheduler-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    font-size: 14px;
+    flex-shrink: 0;
+    border-bottom: 1px solid #eee;
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.nav-btn {
+    background: none;
+    border: 1px solid #ccc;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.today-btn {
+    background-color: #f0f0f0;
+}
+
+.view-selector button {
+    background: none;
+    border: 1px solid #ccc;
+    padding: 5px 10px;
+    cursor: pointer;
+    margin-left: -1px; 
+}
+
+.view-selector button.active {
+    background-color: #005eff;
+    color: white;
+    border-color: #005eff;
+}
+
+/* --- Main Content Area of the Scheduler --- */
+.scheduler-main {
+    display: flex;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+/* --- Left Control Panel (Sidebar) --- */
+.control-panel-sidebar {
+    width: 250px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-right: 1px solid #ddd;
+    flex-shrink: 0; 
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar-title {
+    font-size: 16px;
+    color: #005eff;
+    font-weight: 600;
+    margin: 5px 0 0 0;
+}
+
+.control-panel-sidebar input,
+.control-panel-sidebar select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.action-btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    width: 100%;
+    margin-top: 5px; 
+}
+
+.show-btn {
+    background-color: #3cb371; /* Green */
+    color: white;
+}
+
+.add-btn {
+    background-color: #005eff;
+    color: white;
+}
+
+.professor-list h4 {
+    font-size: 14px;
+    color: #555;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+.professor-list ul {
+    list-style: disc;
+    padding-left: 20px;
+    font-size: 13px;
+    color: #777;
+}
+
+
+/* --- Timetable Grid --- */
+.timetable-grid-wrapper {
+    flex-grow: 1; 
+    overflow-y: auto; 
+    overflow-x: auto; 
+    background-color: white;
+}
+
+.timetable-grid {
+    display: grid;
+    grid-template-columns: 80px repeat(6, minmax(150px, 1fr)); /* 6 days + time axis */
+    grid-gap: 0;
+    min-width: 980px; 
+    position: relative; 
+    border-top: 1px solid #ddd;
+    border-left: 1px solid #ddd;
+}
+
+/* Grid Headers */
+.grid-item {
+    padding: 5px;
+    border-right: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+    font-size: 12px;
+    position: sticky;
+    z-index: 5;
+    background-color: #f0f0f0;
+}
+
+.grid-header-day {
+    grid-row: 1;
+    font-weight: bold;
+    border-bottom: 2px solid #ccc;
+}
+
+.grid-header-day-label {
+    grid-row: 2;
+    border-bottom: 2px solid #ccc;
+    font-weight: 500;
+    color: #555;
+}
+
+.grid-header-corner {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    border-bottom: 2px solid #ccc;
+    position: sticky;
+    left: 0;
+    top: 0;
+    z-index: 7;
+}
+
+/* Time Axis and Grid Cells */
+.grid-time-axis {
+    grid-column: 1;
+    text-align: right;
+    padding: 0 10px 0 0;
+    line-height: 30px; /* Aligns label vertically */
+    height: 30px; 
+    color: #777;
+    position: sticky;
+    left: 0;
+    z-index: 6;
+    background-color: #fff;
+    border-right: 1px solid #ddd;
+    border-bottom: 1px dashed #eee;
+}
+
+.grid-cell {
+    height: 30px; /* 30-minute interval height */
+    border-right: 1px solid #eee;
+    border-bottom: 1px dashed #eee;
+}
+
+/* --- Schedule Blocks (Dynamic) --- */
+.schedule-block {
+    position: absolute; 
+    overflow: hidden;
+    text-align: left;
+    padding: 5px 8px;
+    border-radius: 4px;
+    color: white;
+    font-size: 12px;
+    line-height: 1.3;
+    margin: 1px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: transform 0.1s, box-shadow 0.2s;
+    z-index: 10;
+}
+
+.schedule-block:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.block-subject {
+    font-weight: bold;
+    font-size: 13px;
+    display: block;
+}
+
+.block-teacher, .block-time {
+    font-size: 11px;
+    opacity: 0.9;
+    display: block;
+}
+
+/* --- Modal Styles --- */
+.modal-overlay {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000; /* Higher than dashboard */
+}
+
+.schedule-modal-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 450px;
+}
+
+.schedule-modal-card h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #005eff;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.modal-form-content {
+    display: grid;
+    gap: 15px;
+}
+
+.modal-form-content label {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: -10px;
+    color: #444;
+}
+
+.modal-form-content input[type="text"],
+.modal-form-content input[type="time"],
+.modal-form-content select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.time-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    align-items: center;
+}
+
+.time-group label {
+    margin-bottom: -10px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.save-btn {
+    background-color: #3cb371;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    flex-grow: 1;
+}
+
+.delete-btn {
+    background-color: #ff4d4d;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}

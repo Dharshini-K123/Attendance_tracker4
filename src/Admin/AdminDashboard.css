@@ -1,0 +1,137 @@
+/* --- Admin Dashboard Wrapper --- */
+.admin-dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f9;
+    color: #333;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 220px;
+    height: 100%;
+    background-color: #005eff; /* Primary Blue */
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 15px;
+    box-shadow: 2px 0 6px rgba(0,0,0,0.2);
+    flex-shrink: 0;
+    z-index: 100;
+}
+
+.sidebar-logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 5px;
+}
+
+.sidebar-college {
+    font-size: 0.9rem;
+    color: #d1d5db;
+    margin-bottom: 30px;
+}
+
+/* --- Sidebar Navigation Buttons --- */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-grow: 1;
+}
+
+.sidebar-nav button {
+    width: 100%;
+    padding: 10px 15px;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 6px;
+    border: none;
+    background-color: transparent;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.sidebar-nav button:hover,
+.sidebar-nav button.active {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+.sidebar-nav .logout-btn {
+   margin: auto;
+    background-color: #ff4d4d;
+    border: 1px solid #ff4d4d;
+    color: #fff;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+    font-weight: 600;
+}
+
+.sidebar-nav .logout-btn:hover {
+    background-color: #cc0000;
+    border-color: #cc0000;
+}
+
+/* --- Main Content Area --- */
+.dashboard-main {
+    margin-left: 220px; /* Same as sidebar width */
+    flex-grow: 1;
+    padding: 30px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: #f4f7f9;
+}
+
+.welcome-heading {
+    font-size: 32px;
+    font-weight: 300;
+    margin: 0;
+}
+
+.college-name-highlight {
+    font-weight: 600;
+    color: #005eff;
+}
+
+.task-summary {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 0;
+}
+
+/* --- Placeholder Views Styling --- */
+.view-placeholder {
+    background-color: #fff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* --- Responsive --- */
+@media screen and (max-width: 768px) {
+    .sidebar {
+        width: 180px;
+        padding: 15px 10px;
+    }
+    .dashboard-main {
+        margin-left: 180px;
+        padding: 20px;
+    }
+    .sidebar-logo {
+        font-size: 1.5rem;
+    }
+    .sidebar-nav button {
+        font-size: 0.9rem;
+        padding: 8px 12px;
+    }
+}

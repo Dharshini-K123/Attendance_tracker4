@@ -1,0 +1,463 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: white;
+}
+
+.home-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 0;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #333;
+}
+
+.logo span {
+  color: #005eff;
+}
+
+.nav-links a {
+  margin: 0 12px;
+  text-decoration: none;
+  color: #444;
+  font-size: 15px;
+}
+
+.auth-buttons a {
+  margin-left: 20px;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.login {
+  color: #6b4bb6;
+}
+
+.signup {
+  background-color: #005eff;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 6px;
+}
+
+/* Main Section */
+.main-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-top: 20px;
+  padding: 60px 0;
+  flex-wrap: wrap;
+}
+
+.text-section {
+  max-width: 600px;
+}
+
+.sub-heading {
+  color: #666;
+  font-size: 14px;
+}
+
+.main-content h1 {
+  font-size: 40px;
+  margin: 20px 0;
+  color: #111;
+}
+
+.blue {
+  color: #005eff;
+}
+
+.description {
+  font-size: 16px;
+  color: #444;
+  line-height: 1.6;
+}
+
+.cta-button {
+  margin-top: 25px;
+  background-color: #005eff;
+  color: white;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.trust-text {
+  margin-top: 10px;
+  color: #444;
+  font-size: 14px;
+}
+
+.image-section img {
+  width: 500px;
+  max-width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.image-section img:hover {
+  transform: scale(1.02);
+}
+
+
+/* University Logos Carousel Section */
+.university-logos {
+  text-align: center;
+  padding: 40px 0;
+
+}
+
+.university-logos p {
+  margin-bottom: 30px;
+  font-size: 14px;
+  color: #666;
+}
+
+.carousel-wrapper {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 50px;
+  animation: scroll 20s linear infinite;
+  width: fit-content;
+}
+
+.university-logo {
+  width: 120px;
+  height: auto;
+  margin: 0 15px;
+  border-radius: 10px;
+  object-fit: contain;
+  transition: transform 0.3s ease-in-out;
+}
+
+.university-logo:hover {
+  transform: scale(1.1);
+}
+
+/* Animation for infinite scroll */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Optional Horizontal Scroll Style (alternative to animation) */
+.slider-container {
+  display: flex;
+  overflow-x: auto;
+  gap: 20px;
+  padding: 20px;
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
+}
+
+.slider-container::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari, Opera */
+}
+
+.slider-image-card {
+  flex: 0 0 auto;
+  width: 300px;
+  height: 180px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.slider-image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slider-image-card:hover {
+  transform: scale(1.05);
+}
+
+.slider-heading {
+  text-align: center;
+  font-size: 1.8rem;
+  margin: 40px 0 20px;
+  color: #333;
+  font-weight: bold;
+}
+
+/* HomePage.css - Add these styles at bottom */
+.carousel-container {
+  overflow: hidden;
+  width: 100%;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+.logos-slider {
+  display: flex;
+  gap: 50px;
+  animation: scroll 20s linear infinite;
+  align-items: center;
+}
+
+.university-logo {
+  height: 100px;
+
+  object-fit: contain;
+  filter: grayscale(100%);
+  transition: filter 0.3s;
+}
+
+.university-logo:hover {
+  filter: grayscale(0%);
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.cta-dual-buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.signup-link {
+  color: #005eff;
+  text-decoration: underline;
+}
+
+/* Auth Buttons in Navbar */
+.auth-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* space between Login and Sign Up buttons */
+}
+
+.auth-buttons button {
+  font-size: 15px;
+  padding: 8px 14px;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.auth-buttons .login {
+  background: none;
+  color: #6b4bb6;
+}
+
+.auth-buttons .signup {
+  background-color: #005eff;
+  color: white;
+}
+
+/* Role-Based Buttons in Main Section */
+.role-buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.teacher-btn,
+.student-btn,
+.parent-btn {
+  /* ADDED .parent-btn to match Teacher and Student styles */
+  background-color: #005eff;
+  color: white;
+  padding: 12px 20px;
+  font-size: 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.teacher-btn:hover,
+.student-btn:hover,
+.parent-btn:hover {
+  /* ADDED .parent-btn:hover for the hover effect */
+  background-color: #003bbd;
+}
+
+/* Dark Mode Text Fixes */
+body.dark {
+  color: white;
+}
+
+body.dark .text-section,
+body.dark .description,
+body.dark .main-content h1,
+body.dark .sub-heading,
+body.dark .trust-text {
+  color: white !important;
+}
+
+body.dark .main-content h1 span {
+  color: #00aaff;
+  /* Keep blue highlight */
+}
+/* Add these new styles to HomePage.css for the Modal/Overlay */
+
+.modal-overlay {
+  /* Fixes the modal to the viewport so it covers the entire screen */
+  position: fixed; 
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4); /* Slightly lighter overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; 
+}
+
+/* Updated card styles to match the image */
+.login-modal-card {
+  padding: 25px;
+  padding-top: 20px;
+  border-radius: 10px;
+  background-color: #dbeaff; /* Pale Blue Background */
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 380px; /* Adjust size to match image */
+  position: relative; 
+  text-align: center;
+}
+
+.modal-title {
+  color: #111;
+  font-size: 28px;
+  font-weight: bold;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* Close button (x) */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #444;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+}
+
+.close-btn:hover {
+    color: #005eff;
+}
+
+/* Form inputs */
+.modal-form input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: none;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+/* Login Button */
+.modal-login-btn {
+  width: 100%;
+  background-color: #005eff;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-bottom: 25px;
+}
+
+.modal-login-btn:hover {
+  background-color: #003bbd;
+}
+
+/* Footer Section (Don't have an account) */
+.modal-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: #444;
+}
+
+.modal-signup-btn {
+    background: none;
+    border: none;
+    color: #005eff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Message styling */
+.modal-message {
+  min-height: 15px; 
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 15px;
+  margin-top: -10px;
+}
+/* Add this to your HomePage.css file, preferably near the .modal-form input styles */
+
+.modal-form .college-dropdown {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  /* Use the same styling as the input fields */
+  border: none;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-size: 16px;
+  /* Ensure background matches the inputs if they were styled differently */
+  background-color: white; 
+}
